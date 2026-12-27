@@ -7,12 +7,14 @@
 Some ready-made features need the page content, so they would not be
 available at prediction time.
 
-## 2. Count subdomains with tldextract, not by counting dots
-**Choice:** I use tldextract with its bundled public suffix list to find the
-subdomain, instead of counting dots in the host.
+## 2. Use tldextract to find subdomains
+**Choice:** I use tldextract with its bundled suffix list, not a split on dots.
 
-**Why:** Counting dots is wrong for suffixes with more than one part.
-`example.co.uk` has two dots but no subdomain, while `www.example.com` has
-two dots and one subdomain. tldextract knows which endings are suffixes.
-I use the bundled list (`suffix_list_urls=()`) so it never downloads the
-list from the internet: no network calls, and the same result every run.
+**Why:** Suffixes like .co.uk have two parts, so counting dots gives wrong
+results. The bundled list also avoids network calls.
+
+## 3. Split by registered domain
+**Choice:** I use GroupShuffleSplit, grouped by registered domain.
+
+**Why:** With a random split, URLs from one domain could be in both train
+and test. The model could memorise the domain and get unrealistic scores.

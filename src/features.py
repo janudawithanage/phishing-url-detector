@@ -37,3 +37,11 @@ def count_subdomains(url: str) -> int:
     if not subdomain:
         return 0
     return len(subdomain.split("."))
+
+
+def get_domain(url: str) -> str:
+    """Return the registered domain, or the host if there is no suffix."""
+    parts = _extract(url)
+    if not parts.suffix:
+        return parts.domain.lower()
+    return f"{parts.domain}.{parts.suffix}".lower()

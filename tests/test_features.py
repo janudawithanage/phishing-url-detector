@@ -1,5 +1,10 @@
-from features import count_digits, count_subdomains, has_at_symbol, has_ip_address
-
+from features import (
+    count_digits,
+    count_subdomains,
+    get_domain,
+    has_at_symbol,
+    has_ip_address,
+)
 
 def test_digits():
     assert count_digits("http://a1b2.com") == 2
@@ -43,3 +48,11 @@ def test_one_subdomain():
 
 def test_no_subdomain_with_two_part_suffix():
     assert count_subdomains("https://example.co.uk") == 0
+
+
+def test_get_domain():
+    assert get_domain("https://login.example.co.uk/a") == "example.co.uk"
+
+
+def test_get_domain_ip():
+    assert get_domain("http://192.168.0.1/login") == "192.168.0.1"
