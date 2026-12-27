@@ -1,4 +1,4 @@
-from features import count_digits, has_at_symbol, has_ip_address
+from features import count_digits, count_subdomains, has_at_symbol, has_ip_address
 
 
 def test_digits():
@@ -31,3 +31,15 @@ def test_not_ip():
 
 def test_ip_in_path_is_not_host():
     assert not has_ip_address("http://example.com/192.168.0.1")
+
+
+def test_two_subdomains():
+    assert count_subdomains("https://login.secure.example.com") == 2
+
+
+def test_one_subdomain():
+    assert count_subdomains("https://www.example.com") == 1
+
+
+def test_no_subdomain_with_two_part_suffix():
+    assert count_subdomains("https://example.co.uk") == 0

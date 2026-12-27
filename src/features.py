@@ -1,6 +1,11 @@
 import ipaddress
 from urllib.parse import urlparse
 
+import tldextract
+
+# Use the suffix list bundled with tldextract, so it never downloads anything.
+_extract = tldextract.TLDExtract(suffix_list_urls=())
+
 
 def count_digits(url: str) -> int:
     """Count how many digits (0-9) are in the URL."""
@@ -24,3 +29,11 @@ def has_ip_address(url: str) -> bool:
         return True
     except ValueError:
         return False
+
+
+def count_subdomains(url: str) -> int:
+    """Count the subdomain parts, e.g. login.secure.example.com -> 2."""
+    subdomain = _extract(url).subdomain
+    if not subdomain:
+        return 0
+    return len(subdomain.split("."))
