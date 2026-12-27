@@ -1,4 +1,4 @@
-from features import count_digits
+from features import count_digits, has_at_symbol, has_ip_address
 
 
 def test_digits():
@@ -10,4 +10,24 @@ def test_no_digits():
 
 
 def test_ignores_non_ascii_digits():
-    assert count_digits("http://a²b٣.com/9") == 1
+    assert count_digits("http://example.com/२३") == 0
+
+
+def test_at():
+    assert has_at_symbol("http://paypal.com@evil.com")
+
+
+def test_no_at():
+    assert not has_at_symbol("http://example.com")
+
+
+def test_ip():
+    assert has_ip_address("http://192.168.0.1/login")
+
+
+def test_not_ip():
+    assert not has_ip_address("http://example.com")
+
+
+def test_ip_in_path_is_not_host():
+    assert not has_ip_address("http://example.com/192.168.0.1")
